@@ -27,43 +27,48 @@ async function fetchData(location) {
 async function getWeather(event) {
   event.preventDefault();
 
-  document.querySelector(".hero").style.display = "none";
-  document.querySelector(".report-container").style.display = "flex";
-
+  const hero = document.querySelector(".hero");
+  const spinner = document.querySelector(".spinner");
+  const report = document.querySelector(".report-container");
+  hero.style.display = "none";
+  report.style.display = "none";
+  spinner.style.display = "block";
   const city = document.getElementById("cityInput").value.trim();
-
-  if (!city) return;
-
-  const data = await fetchData(city);
-
-  if (!data) return;
-
-  const weather = data.days[0];
-  const tempCelsius = ((weather.temp - 32) * 5 / 9).toFixed(1);
-
-  document.getElementById("city").textContent =
-    data.resolvedAddress;
-
-  document.getElementById("datetime").textContent =
-    weather.datetime;
-
-  document.getElementById("weather").textContent =
-    weather.conditions;
-
-  document.querySelector(".degree-heading").textContent =
-    `${tempCelsius} °C`;
-
-  document.getElementById("humidity").textContent =
-    `${weather.humidity} %`;
-
-  document.getElementById("windspeed").textContent =
-    `${weather.windspeed} km/h`;
-
-  document.getElementById("pressure").textContent =
-    `${weather.pressure} hPa`;
-
-  document.getElementById("visibility").textContent =
-    `${weather.visibility} km`;
+  try {
+    const [data] = await Promise.all([
+      fetchData(city),
+      await new Promise((resolve) => setTimeout(resolve, 2000))
+    ]);
+    spinner.style.display = "none";
+    if (!data) {
+      hero.style.display = "flex";
+      alert("Unable to fetch weather data.");
+      return;
+    }
+    report.style.display = "flex";
+    const weather = data.days[0];
+    const tempCelsius = ((weather.temp - 32) * 5 / 9).toFixed(1);
+    document.getElementById("city").textContent =
+      data.resolvedAddress;
+    document.getElementById("datetime").textContent =
+      weather.datetime;
+    document.getElementById("weather").textContent =
+      weather.conditions;
+    document.querySelector(".degree-heading").textContent =
+      `${tempCelsius} °C`;
+    document.getElementById("humidity").textContent =
+      `${weather.humidity} %`;
+    document.getElementById("windspeed").textContent =
+      `${weather.windspeed} km/h`;
+    document.getElementById("pressure").textContent =
+      `${weather.pressure} hPa`;
+    document.getElementById("visibility").textContent =
+      `${weather.visibility} km`;
+  } catch (error) {
+    console.error(error);
+    spinner.style.display = "none";
+    hero.style.display = "flex";
+  }
 }
 
 function showForm() {
