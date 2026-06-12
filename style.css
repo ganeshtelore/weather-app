@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Google-Sans;
+}
+
+@font-face {
+    font-family: Google-Sans;
+    src: url('./assets/fonts/GoogleSansFlex_9pt-Regular.ttf') format('truetype');
+}
+
+main {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #d8e7ed;
+    background: linear-gradient(90deg, rgba(216, 231, 237, 1) 0%, rgba(87, 143, 199, 1) 100%, rgba(237, 221, 83, 1) 100%);
+}
+.hero {
+    width: 30%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: #d8e7ed;
+background: linear-gradient(90deg, rgba(216, 231, 237, 1) 100%, rgba(87, 143, 199, 1) 100%, rgba(237, 221, 83, 1) 100%);
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+    border-radius: 10px;
+}
+
+.icon {
+    font-size: 5rem;
+    color: #4a90e2;
+    margin: 20px auto;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.description {
+    font-size: 18px;
+    color: #555;
+    text-align: justify;
+    text-wrap: wrap;
+    width: 80%;
+    margin: auto;
+}
+
+.form-container {
+    width: 80%;
+    margin: 20px auto;
+}
+
+.form-container form {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.form-container form input {
+    padding: 10px;
+    width: 100%;
+    margin-bottom: auto;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    font-size: 16px;
+    color: #4a90e2;
+}
+
+.form-container form button {
+    width: 100%;
+    padding: 10px 20px;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 20px auto;
+    font-size: 18px;
+}
+
+.report-container {
+    width: 40%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    background: #d8e7ed;
+background: linear-gradient(90deg, rgba(216, 231, 237, 1) 100%, rgba(87, 143, 199, 1) 100%, rgba(237, 221, 83, 1) 100%);
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+    border-radius: 10px;
+}
+
+.report-container .city-info-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid rgba(60, 64, 67, 0.3);
+}
+
+.city-info-container .city-info {
+    width: 70%;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+.report-container .city-info-container .icon {
+    width: 30%;
+    font-size: 5rem;
+    display: flex;
+    align-items: self-end;
+    justify-content: center;
+}
+
+.degree-heading {
+    text-align: center;
+    font-size: 40px;
+    padding: 20px;
+    border-bottom: 1px solid rgba(60, 64, 67, 0.3);
+}
+
+.widgets-container {
+    width: 100%;
+    margin: 20px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5%;
+}
+
+.widgets-container .widget {
+    width: 45%;
+    display: flex;
+    padding: 15px;
+    margin: 20px 0 20px 0;
+    align-items: center;
+    justify-content: center;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+    border-radius: 8px;
+    gap: 30px;
+}
+
+.widget .widget-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #B9D9EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.widget-data {
+    width: 90%;
+
+}
+
+.form-opener-btn {
+    width: 80%;
+    background-color: #4a90e2;
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    outline: none;
+    border: none;
+    margin: auto;
+    cursor: pointer;
+}
+
+.spinner {
+   display: none;
+   width: 56px;
+   height: 56px;
+   border-radius: 50%;
+   background: radial-gradient(farthest-side,#474bff 94%,#0000) top/9px 9px no-repeat,
+          conic-gradient(#0000 30%,#474bff);
+   -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 9px),#000 0);
+   animation: spinner-c7wet2 1s infinite linear;
+}
+
+@keyframes spinner-c7wet2 {
+   100% {
+      transform: rotate(1turn);
+   }
+}
